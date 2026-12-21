@@ -8,6 +8,8 @@ Send DLT-compliant SMS from open-source [Vtiger CRM](https://www.vtiger.com/open
 
 It is a single provider file for Vtiger's built-in **SMS Notifier** module. Nothing else in Vtiger is changed.
 
+For **WhatsApp**, a separate optional module adds a **SpringEdge WhatsApp** workflow action (see [WhatsApp module](#whatsapp-module)).
+
 ## Features
 
 - **Send from anywhere SMS Notifier works:** a contact, lead or organization page, a list of selected records, or a workflow **SMS Task**.
@@ -53,6 +55,19 @@ SpringEdge only delivers text that matches one of your approved DLT templates, s
 
 The full step-by-step guide, including workflow tips and a troubleshooting table, is in **[docs/GUIDE.md](docs/GUIDE.md)**.
 
+## WhatsApp module
+
+Vtiger's SMS Notifier is SMS-only, so WhatsApp is a small separate module in [`whatsapp-module/`](whatsapp-module) (version 0.2.0). It uses the API key of the SpringEdge SMS provider above. Setup guide: **[docs/WHATSAPP.md](docs/WHATSAPP.md)**.
+
+- **Workflow action "SpringEdge WhatsApp"** next to Vtiger's SMS Task: phone field(s), Phone number ID, WABA ID, approved template (`name|language`), values from record fields, header (text or an `https://` image, video or PDF link), button values, and an optional **SMS instead** text.
+- **Never twice:** a repeated save of the same record version never sends again (idempotency key); a later save does.
+- **SMS instead** goes through SMS Notifier only when WhatsApp certainly did not deliver (for example the number is not on WhatsApp). After an unclear answer the row is `unknown` and nothing else is sent.
+- **Log** under Settings > Other Settings > **SpringEdge WhatsApp log**, with **Refresh status** (sends nothing).
+- A WhatsApp problem never stops a record from being saved; no waiting inside the save (15 s timeout, no 429 retry).
+- Bundles the SpringEdge WhatsApp PHP library (`modules/SpringEdgeWhatsApp/lib/whatsapp`, curl or PHP streams).
+
+Install: download `springedge-whatsapp-vtiger-0.2.0.zip` from the [WhatsApp module release](https://github.com/spring-edge/springedge-sms-vtiger/releases/tag/whatsapp-v0.2.0), then **Settings > Module Management > Modules > Import Module from Zip**. Tested on Vtiger 8.4.0 (import, update over itself, workflow action saved in the workflow editor, send, log, refresh, uninstall).
+
 ## Known limitations
 
 These come from Vtiger itself, not from SpringEdge:
@@ -71,7 +86,13 @@ php tests/run.php
 docker run --rm -v "$PWD":/w:ro php:8.4-cli php /w/tests/run.php
 ```
 
-`./build.sh` builds the release zip in `dist/`.
+WhatsApp module tests (needs Docker and Node 18+; a local stand-in for the SpringEdge API, nothing is sent):
+
+```sh
+tests/run-whatsapp.sh    # PHP 7.4, 8.2 and 8.4
+```
+
+`./build.sh` builds the SMS provider zip and `./build-whatsapp.sh` the WhatsApp module zip, both in `dist/`.
 
 ## Support
 

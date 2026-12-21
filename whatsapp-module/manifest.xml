@@ -1,0 +1,30 @@
+<?xml version='1.0'?>
+<module>
+<exporttime>2026-12-20 00:00:00</exporttime>
+<name>SpringEdgeWhatsApp</name>
+<label>SpringEdge WhatsApp</label>
+<parent>Tools</parent>
+<type>extension</type>
+<version>0.2.0</version>
+<dependencies>
+<vtiger_version>7.0.0</vtiger_version>
+<vtiger_max_version>8.*</vtiger_max_version>
+</dependencies>
+<tables>
+<table>
+<name>vtiger_springedgewa_log</name>
+<sql><![CDATA[CREATE TABLE IF NOT EXISTS `vtiger_springedgewa_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `created_at` datetime NOT NULL,
+  `crmid` int(11) NOT NULL DEFAULT 0,
+  `phone` varchar(20) NOT NULL DEFAULT '',
+  `template` varchar(200) NOT NULL DEFAULT '',
+  `status` varchar(20) NOT NULL DEFAULT '',
+  `message_id` varchar(120) NOT NULL DEFAULT '',
+  `note` varchar(500) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `crmid` (`crmid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8]]></sql>
+</table>
+</tables>
+</module>

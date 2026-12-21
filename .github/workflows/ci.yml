@@ -24,3 +24,16 @@ jobs:
         run: php -l modules/SMSNotifier/providers/SpringEdge.php
       - name: Run tests (against a local stand-in, nothing is sent)
         run: php tests/run.php
+
+  whatsapp:
+    name: WhatsApp module (PHP 7.4, 8.2, 8.4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: php -l on every module file
+        run: find whatsapp-module -name '*.php' -print0 | xargs -0 -n1 docker run --rm -v "$PWD":/w -w /w php:7.4-cli php -l
+      - name: WhatsApp tests (SpringEdge API stand-in, nothing is sent)
+        run: tests/run-whatsapp.sh
