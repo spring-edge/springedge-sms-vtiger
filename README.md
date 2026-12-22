@@ -1,10 +1,10 @@
-# SpringEdge SMS for Vtiger CRM
+# SpringEdge Messaging for Vtiger CRM
 
-[![Tests](https://github.com/spring-edge/springedge-sms-vtiger/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-sms-vtiger/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-sms-vtiger)](https://github.com/spring-edge/springedge-sms-vtiger/releases/latest)
+[![Tests](https://github.com/spring-edge/springedge-vtiger/actions/workflows/ci.yml/badge.svg)](https://github.com/spring-edge/springedge-vtiger/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/spring-edge/springedge-vtiger)](https://github.com/spring-edge/springedge-vtiger/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Send DLT-compliant SMS from open-source [Vtiger CRM](https://www.vtiger.com/open-source-crm/) through your [SpringEdge](https://www.springedge.com) account: to one record, to a whole list, or automatically from workflows, with delivery status for every message.
+**SMS and WhatsApp messaging for open-source [Vtiger CRM](https://www.vtiger.com/open-source-crm/)**, through your [SpringEdge](https://www.springedge.com) account. Send DLT-compliant SMS to one record, to a whole list, or automatically from workflows, with delivery status for every message, and send approved WhatsApp templates from workflows.
 
 It is a single provider file for Vtiger's built-in **SMS Notifier** module. Nothing else in Vtiger is changed.
 
@@ -31,7 +31,7 @@ For **WhatsApp**, a separate optional module adds a **SpringEdge WhatsApp** work
 
 ## Installation
 
-1. Download `springedge-sms-vtiger-<version>.zip` from the [latest release](https://github.com/spring-edge/springedge-sms-vtiger/releases/latest).
+1. Download `springedge-sms-vtiger-<version>.zip` from the [latest release](https://github.com/spring-edge/springedge-vtiger/releases/latest).
 2. Extract it into your Vtiger folder, or copy `SpringEdge.php` into `modules/SMSNotifier/providers/` yourself. Keep the file name.
 3. In Vtiger, open **Settings > Module Management > Modules** and make sure **SMS Notifier** is enabled (it is off in a new 8.4 install).
 
@@ -66,7 +66,7 @@ Vtiger's SMS Notifier is SMS-only, so WhatsApp is a small separate module in [`w
 - A WhatsApp problem never stops a record from being saved; no waiting inside the save (15 s timeout, no 429 retry).
 - Bundles the SpringEdge WhatsApp PHP library (`modules/SpringEdgeWhatsApp/lib/whatsapp`, curl or PHP streams).
 
-Install: download `springedge-whatsapp-vtiger-0.2.0.zip` from the [WhatsApp module release](https://github.com/spring-edge/springedge-sms-vtiger/releases/tag/whatsapp-v0.2.0), then **Settings > Module Management > Modules > Import Module from Zip**. Tested on Vtiger 8.4.0 (import, update over itself, workflow action saved in the workflow editor, send, log, refresh, uninstall).
+Install: download `springedge-whatsapp-vtiger-0.2.0.zip` from the [WhatsApp module release](https://github.com/spring-edge/springedge-vtiger/releases/tag/whatsapp-v0.2.0), then **Settings > Module Management > Modules > Import Module from Zip**. Tested on Vtiger 8.4.0 (import, update over itself, workflow action saved in the workflow editor, send, log, refresh, uninstall).
 
 ## Known limitations
 
@@ -97,7 +97,7 @@ tests/run-whatsapp.sh    # PHP 7.4, 8.2 and 8.4
 ## Support
 
 - Email: [contact@springedge.com](mailto:contact@springedge.com)
-- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-sms-vtiger/issues)
+- Bugs and feature requests: [GitHub issues](https://github.com/spring-edge/springedge-vtiger/issues)
 - Security issues: see [SECURITY.md](SECURITY.md)
 
 ## License

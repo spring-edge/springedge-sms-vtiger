@@ -1,6 +1,6 @@
-# SpringEdge SMS for Vtiger CRM (open source)
+# SpringEdge Messaging for Vtiger CRM: SMS setup guide (open source)
 
-Send SMS to your leads, contacts and organisations from Vtiger through your SpringEdge account, one at a time, to a list, or automatically with workflows. You upload one file; nothing else in Vtiger changes.
+Send SMS to your leads, contacts and organisations from Vtiger through your SpringEdge account, one at a time, to a list, or automatically with workflows. You upload one file; nothing else in Vtiger changes. For WhatsApp, see [WHATSAPP.md](WHATSAPP.md).
 
 For Vtiger you host yourself: tested on Vtiger 8.4. Vtiger 7.5 uses the same SMS code but has not been tested. Vtiger Cloud works differently and is not covered here.
 
@@ -17,7 +17,7 @@ For Vtiger you host yourself: tested on Vtiger 8.4. Vtiger 7.5 uses the same SMS
 
 ## 1. Switch on SMS Notifier and upload the file
 1. In Vtiger, open **Settings > Module Management > Modules** and tick **SMS Notifier**. A new Vtiger 8.4 installation has it switched off, and without it the **Send SMS** options do not appear.
-2. Download `springedge-sms-vtiger-<version>.zip` from the [latest release](https://github.com/spring-edge/springedge-sms-vtiger/releases/latest) and copy `SpringEdge.php` into this folder of your Vtiger installation:
+2. Download `springedge-sms-vtiger-<version>.zip` from the [latest release](https://github.com/spring-edge/springedge-vtiger/releases/latest) and copy `SpringEdge.php` into this folder of your Vtiger installation:
 
    `modules/SMSNotifier/providers/`
 

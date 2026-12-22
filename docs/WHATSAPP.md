@@ -1,4 +1,4 @@
-# SpringEdge WhatsApp for Vtiger CRM (open source)
+# SpringEdge Messaging for Vtiger CRM: WhatsApp setup guide (open source)
 
 Send approved WhatsApp templates from Vtiger workflows through your SpringEdge account, for example an order update when a contact is saved. It is a small module that adds a **SpringEdge WhatsApp** action to Vtiger workflows, next to Vtiger's SMS Task. It uses the API key of the SpringEdge SMS provider, so set that up first (see [GUIDE.md](GUIDE.md)).
 
@@ -12,7 +12,7 @@ For Vtiger you host yourself: tested on Vtiger 8.4.
 
 ## 1. Install the module
 1. Open **Settings > Module Management > Modules** and click **Import Module from Zip**.
-2. Tick the disclaimer, choose `springedge-whatsapp-vtiger-<version>.zip` (from the [WhatsApp module release](https://github.com/spring-edge/springedge-sms-vtiger/releases/tag/whatsapp-v0.2.0); do not unzip it), tick the licence and click **Import** (or **Update Now** if an older version is installed).
+2. Tick the disclaimer, choose `springedge-whatsapp-vtiger-<version>.zip` (from the [WhatsApp module release](https://github.com/spring-edge/springedge-vtiger/releases/tag/whatsapp-v0.2.0); do not unzip it), tick the licence and click **Import** (or **Update Now** if an older version is installed).
 
 ## 2. Send WhatsApp from a workflow
 1. Open **Settings > Automation > Workflows** and click **New Workflow**.
