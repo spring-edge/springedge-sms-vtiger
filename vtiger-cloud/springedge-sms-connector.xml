@@ -1,0 +1,79 @@
+<?xml version='1.0'?>
+<!--
+  SpringEdge SMS connector for Vtiger Cloud (VTAP Module Designer > Connectors > SMS).
+  Paste this XML as the connector body, Save and Publish, then set it up under
+  Settings > Extensions > SMS Provider Configuration. See vtiger-cloud/README.md.
+  API: https://web.springedge.com/api/  (send: web/send, status: status/message; form fields, JSON replies)
+-->
+<connector for="SMSNotifier">
+
+    <config>
+        <fields>
+            <field name="apikey" label="API Key" type="password" required="true" />
+            <field name="sender" label="Sender ID (DLT header, e.g. SEDEMO)" type="text" required="true" />
+            <field name="unicode" label="Message type" type="picklist" required="true">
+                <options>
+                    <option value="0">English (GSM)</option>
+                    <option value="1">Unicode (Hindi and other languages)</option>
+                </options>
+            </field>
+        </fields>
+    </config>
+
+    <provider>
+        <url>https://web.springedge.com/api/</url>
+    </provider>
+
+    <message_send>
+        <request method="post">
+            <url>web/send</url>
+            <parameters>
+                <parameter name="apikey" value="$config.$fields.apikey" />
+                <parameter name="sender" value="$config.$fields.sender" />
+                <parameter name="to" value="@recipients" />
+                <parameter name="message" value="@message" />
+                <parameter name="unicode" value="$config.$fields.unicode" />
+                <parameter name="format" value="json" />
+            </parameters>
+        </request>
+
+        <!-- Success: {"groupID":61,"MessageIDs":"61-1","status":"AWAITED-DLR"}. Error: {"error":"Invalid Template Match"} (HTTP 200). -->
+        <response format="json">
+            <message_id use="MessageIDs" />
+            <message_status use="status" />
+            <error_message use="error" />
+        </response>
+
+        <statuses>
+            <status Processing="AWAITED-DLR,EXPIRED-DLR" />
+            <status Delivered="DELIVRD" />
+            <status Failed="UNDELIV,FAILED,EXPIRED,REJECTD,DNDNUMB,INVLD-NUM" />
+        </statuses>
+    </message_send>
+
+    <!-- Reply: {"id":"61-1","Recipient":"919876543210","status":"DELIVRD","UpdatedTime":"2026-12-17 22:24:37"} -->
+    <message_status>
+        <request method="get">
+            <url>status/message</url>
+            <parameters>
+                <parameter name="apikey" value="$config.$fields.apikey" />
+                <parameter name="messageid" value="@messageid" />
+                <parameter name="format" value="json" />
+            </parameters>
+        </request>
+
+        <response format="json">
+            <message_id use="id" />
+            <message_status use="status" />
+            <message_to use="Recipient" />
+            <error_message use="error" />
+        </response>
+
+        <statuses>
+            <status Processing="AWAITED-DLR,EXPIRED-DLR" />
+            <status Delivered="DELIVRD" />
+            <status Failed="UNDELIV,FAILED,EXPIRED,REJECTD,DNDNUMB,INVLD-NUM" />
+        </statuses>
+    </message_status>
+
+</connector>

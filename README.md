@@ -24,7 +24,7 @@ For **WhatsApp**, a separate optional module adds a **SpringEdge WhatsApp** work
 
 | | |
 |---|---|
-| Vtiger | Open-source Vtiger **8.4** (tested). 7.5 uses the same SMS code but has not been tested. Vtiger Cloud is not supported. |
+| Vtiger | Open-source Vtiger **8.4** (tested). 7.5 uses the same SMS code but has not been tested. Vtiger Cloud cannot install PHP modules; a VTAP connector for it is drafted in [vtiger-cloud/](vtiger-cloud/README.md) (not yet tested on Vtiger Cloud). |
 | PHP | 7.4 or newer, with the `curl` and `mbstring` extensions (both standard in Vtiger installs) |
 | Network | Outgoing HTTPS to `web.springedge.com` |
 | SpringEdge | An account with SMS credits, an approved sender ID (DLT header) and approved DLT templates. [Sign up](https://www.springedge.com/signup) |
